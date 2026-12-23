@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import './theme.css';
+@import '@fontsource-variable/ubuntu-sans-mono/wght.css';
+
+/* Names used by shadcn/ui components, connected to our GNOME colours. */
+@theme inline {
+  --font-sans: var(--font);
+  --font-mono: 'Ubuntu Sans Mono Variable', 'Ubuntu Sans Mono', 'Cascadia Mono', monospace;
+
+  --color-background: var(--window);
+  --color-foreground: var(--fg);
+  --color-card: var(--card);
+  --color-popover: var(--dialog);
+  --color-popover-foreground: var(--fg);
+  --color-primary: var(--blue);
+  --color-primary-foreground: #fff;
+  --color-secondary: var(--control);
+  --color-secondary-hover: var(--control-hover);
+  --color-muted-foreground: var(--fg-dim);
+  --color-accent: var(--hover);
+  --color-pressed: var(--pressed);
+  --color-selected: var(--selected);
+  --color-destructive: var(--red);
+  --color-destructive-text: var(--red-text);
+  --color-border: var(--shade);
+  --color-ring: var(--blue);
+
+  --color-view: var(--view);
+  --color-headerbar: var(--headerbar);
+  --color-sidebar: var(--sidebar);
+  --color-root: var(--root);
+
+  --radius-control: 9px;
+  --radius-card: 12px;
+  --radius-dialog: 18px;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--blue) 80%, transparent);
+    outline-offset: -2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 99px;
+    background: rgb(247 247 247 / 22%) content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(247 247 247 / 40%);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* GNOME makes the bars flatter while another window is in use. */
+:root[data-backdrop] {
+  --headerbar: var(--window);
+  --sidebar: var(--sidebar-backdrop);
+}

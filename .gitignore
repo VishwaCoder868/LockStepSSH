@@ -1,0 +1,15 @@
+node_modules/
+out/
+dist/
+.eslintcache
+*.log
+.DS_Store
+
+# Never put secrets in git
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.db

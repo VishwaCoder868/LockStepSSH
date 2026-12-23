@@ -1,0 +1,58 @@
+/*
+ * The Ubuntu GNOME look (dark). The values come from libadwaita with Ubuntu's Yaru theme.
+ * Plain CSS on purpose: the password window uses this file too, without Tailwind.
+ */
+@import '@fontsource-variable/ubuntu-sans/wght.css';
+
+:root {
+  color-scheme: dark;
+
+  --window: #2c2c2c;
+  --view: #1d1d1d;
+  --headerbar: #393939;
+  --sidebar: #393939;
+  --sidebar-backdrop: #323232;
+  --dialog: #3e3e3e;
+  --card: rgb(255 255 255 / 8%);
+  --shade: rgb(16 16 16 / 35%);
+
+  --fg: #f7f7f7;
+  --fg-dim: rgb(247 247 247 / 58%);
+  --hover: rgb(247 247 247 / 7%);
+  --pressed: rgb(247 247 247 / 16%);
+  --selected: rgb(247 247 247 / 10%);
+  --control: rgb(247 247 247 / 10%);
+  --control-hover: rgb(247 247 247 / 15%);
+
+  --blue: #3584e4;
+  --red: #c01c28;
+  --red-text: #ff938c;
+  --root: #a51d2d; /* the terminal bar while it runs as root */
+
+  --font: 'Ubuntu Sans Variable', 'Ubuntu Sans', Ubuntu, 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--window);
+  color: var(--fg);
+  font: 14.667px / 1.4 var(--font); /* 11pt, the GNOME default */
+  cursor: default;
+  user-select: none;
+}
+
+/* The top bar moves the window, but its buttons must stay clickable. */
+.titlebar {
+  app-region: drag;
+}
+
+.titlebar :is(button, input),
+.no-drag {
+  app-region: no-drag;
+}

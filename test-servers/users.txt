@@ -1,0 +1,5 @@
+normal:normal-test-pw
+sudoer:sudoer-test-pw
+nopass:nopass-test-pw
+developer:developer-test-pw
+root:root-test-pw

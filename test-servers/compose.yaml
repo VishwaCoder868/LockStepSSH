@@ -1,0 +1,17 @@
+# Ports are open on this computer only (127.0.0.1), not on your network.
+name: lockstep-test
+services:
+  root-locked:
+    build:
+      context: .
+      args: { UBUNTU_VERSION: "26.04", ROOT_MODE: locked, EXTRA_PACKAGES: sudo-rs }
+    hostname: root-locked
+    init: true
+    ports: ["127.0.0.1:2201:22"]
+  root-password:
+    build:
+      context: .
+      args: { UBUNTU_VERSION: "24.04", ROOT_MODE: password }
+    hostname: root-password
+    init: true
+    ports: ["127.0.0.1:2202:22"]

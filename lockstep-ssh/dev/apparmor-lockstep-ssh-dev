@@ -1,0 +1,9 @@
+# Development only. Ubuntu 24.04+ blocks the Chromium sandbox for unknown programs.
+# This lets the Electron copy in this project use its sandbox. It adds no other rights.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile lockstep-ssh-dev /home/*/**/lockstep-ssh/node_modules/electron/dist/electron flags=(unconfined) {
+  userns,
+  include if exists <local/lockstep-ssh-dev>
+}
