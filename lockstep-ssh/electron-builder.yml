@@ -1,16 +1,31 @@
-appId: com.electron.app
-productName: lockstep-ssh
+# How the installers are made. Build the Ubuntu one with: npm run build:linux
+appId: com.lockstepssh.app # the same ID as in src/main/index.ts
+productName: Lockstep SSH
 directories:
   buildResources: build
+# Only these go into the app. Everything else (source, tests, notes) stays out.
 files:
-  - '!**/.vscode/*'
-  - '!src/*'
-  - '!electron.vite.config.{js,ts,mjs,cjs}'
-  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
-  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
-  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - out/**
+  - resources/**
+  - package.json
+  # Optional speed-up for ssh2. It needs a compiler, so we do not use it.
+  - '!node_modules/{cpu-features,buildcheck,nan}/**'
 asarUnpack:
   - resources/**
+electronLanguages:
+  - en-US
+npmRebuild: false # ssh2 runs in pure JavaScript, so there is nothing to compile
+publish: null # no automatic updates yet
+linux:
+  executableName: lockstep-ssh
+  icon: build/icons
+  syncDesktopName: true
+  category: Utility
+  maintainer: Lockstep SSH <VishwaCoder868@users.noreply.github.com>
+  artifactName: ${name}-${version}-${arch}.${ext}
+  target:
+    - deb
+    - AppImage
 win:
   executableName: lockstep-ssh
 nsis:
@@ -18,28 +33,3 @@ nsis:
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
-mac:
-  entitlementsInherit: build/entitlements.mac.plist
-  extendInfo:
-    - NSCameraUsageDescription: Application requests access to the device's camera.
-    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
-    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
-    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
-  notarize: false
-dmg:
-  artifactName: ${name}-${version}.${ext}
-linux:
-  icon: build/icons
-  syncDesktopName: true
-  target:
-    - AppImage
-    - snap
-    - deb
-  maintainer: electronjs.org
-  category: Utility
-appImage:
-  artifactName: ${name}-${version}.${ext}
-npmRebuild: false
-publish:
-  provider: generic
-  url: https://example.com/auto-updates
