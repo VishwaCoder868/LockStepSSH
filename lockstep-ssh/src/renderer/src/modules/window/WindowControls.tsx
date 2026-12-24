@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Icon } from './Icon'
-import type { IconName } from './iconPaths'
+import { Icon } from '@/components/gnome/Icon'
+import type { IconName } from '@/components/gnome/iconPaths'
 
 /** Minimize, maximize and close, as round GNOME buttons. */
 export function WindowControls(): React.JSX.Element {

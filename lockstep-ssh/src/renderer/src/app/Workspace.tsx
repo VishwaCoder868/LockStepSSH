@@ -6,10 +6,10 @@ import { Toast } from '@/components/gnome/Toast'
 import { Button } from '@/components/ui/button'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable'
 import { cn } from '@/lib/utils'
-import { Editor, FileBrowser, type OpenFile } from './modules/files'
-import { useFileUser } from './modules/privilege'
-import { TERMINAL_BAR_HEIGHT, TerminalPane } from './modules/terminal'
-import { useTerminalUser } from './modules/userTracking'
+import { Editor, FileBrowser, type OpenFile } from '../modules/files'
+import { useFileUser } from '../modules/privilege'
+import { TERMINAL_BAR_HEIGHT, TerminalPane } from '../modules/terminal'
+import { useTerminalUser } from '../modules/userTracking'
 
 interface Props {
   server: SavedServer

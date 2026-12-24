@@ -3,13 +3,13 @@ import { join } from 'path'
 import { electronApp, optimizer } from '@electron-toolkit/utils'
 import { applySecurityRules } from './app/security'
 import { Sessions } from './app/sessions'
-import { registerWindowIpc, reportMaximized } from './app/windowControls'
 import { createMainWindow } from './core/window'
 import { registerConnectionIpc } from './modules/connection'
 import { registerFilesIpc } from './modules/files'
 import { registerPrivilegeIpc } from './modules/privilege'
 import { registerServersIpc, ServerStore } from './modules/servers'
 import { registerTerminalIpc } from './modules/terminal'
+import { registerWindowIpc, reportMaximized } from './modules/window'
 
 applySecurityRules()
 

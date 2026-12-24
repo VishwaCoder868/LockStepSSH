@@ -1,4 +1,4 @@
-import { dialog, type BrowserWindow } from 'electron'
+import type { BrowserWindow } from 'electron'
 import type { Client } from 'ssh2'
 import { CONNECTION, type ConnectResult } from '@contracts/connection'
 import type { SavedServer } from '@contracts/servers'
@@ -7,7 +7,13 @@ import { TERMINAL } from '@contracts/terminal'
 import { USER_TRACKING } from '@contracts/userTracking'
 import { UserError } from '../core/errors'
 import { sendTo } from '../core/ipc'
-import { addressOf, cancelled, connectToServer, describeError } from '../modules/connection'
+import {
+  addressOf,
+  cancelled,
+  connectToServer,
+  describeError,
+  forgetHostKey
+} from '../modules/connection'
 import type { SessionFiles } from '../modules/files'
 import type { ServerStore } from '../modules/servers'
 import { openTerminal, type TerminalSession } from '../modules/terminal'
@@ -87,20 +93,7 @@ export class Sessions {
   readonly forgetIdentity = async (window: BrowserWindow, serverId: number): Promise<void> => {
     const server = this.store.server(serverId)
     if (!server) return
-    const address = addressOf(server.host, server.port)
-    const { response } = await dialog.showMessageBox(window, {
-      type: 'warning',
-      title: 'Forget identity',
-      message: `Forget the identity of ${address}?`,
-      detail:
-        'Do this only if you know why it changed, for example after a reinstall. ' +
-        'You will see the new fingerprint and can check it when you connect again.',
-      buttons: ['Cancel', 'Forget'],
-      defaultId: 0,
-      cancelId: 0,
-      noLink: true
-    })
-    if (response === 1) this.store.hostKeys.remove(address)
+    await forgetHostKey(window, this.store.hostKeys, addressOf(server.host, server.port))
   }
 
   /** Logs in and starts every module for this server. If one step fails, nothing stays open. */

@@ -5,7 +5,7 @@ import { beforeEach, expect, test, vi } from 'vitest'
 const dialog = vi.hoisted(() => ({ showMessageBox: vi.fn() }))
 vi.mock('electron', () => ({ dialog }))
 
-import { addressOf, checkHostKey, type HostKeyStore } from './hostKeys'
+import { addressOf, checkHostKey, forgetHostKey, type HostKeyStore } from './hostKeys'
 
 const parent = {} as BrowserWindow
 const ADDRESS = '10.0.0.5:22'
@@ -28,7 +28,8 @@ beforeEach(() => {
   saved = new Map()
   store = {
     get: (address) => saved.get(address) ?? null,
-    set: (address, value) => void saved.set(address, value)
+    set: (address, value) => void saved.set(address, value),
+    remove: (address) => void saved.delete(address)
   }
 })
 
@@ -73,4 +74,18 @@ test('blocks a changed key without a question, and keeps the old one', async () 
   await expect(check(newKey())).rejects.toThrow('Blocked: the identity of 10.0.0.5:22 has changed')
   expect(dialog.showMessageBox).toHaveBeenCalledTimes(1)
   expect(saved.get(ADDRESS)).toBe(before)
+})
+
+test('after "Forget", the new key is a question again, not a block', async () => {
+  dialog.showMessageBox.mockResolvedValue({ response: TRUST })
+  await check(newKey())
+
+  dialog.showMessageBox.mockResolvedValue({ response: CANCEL })
+  await forgetHostKey(parent, store, ADDRESS)
+  expect(saved.size).toBe(1)
+
+  dialog.showMessageBox.mockResolvedValue({ response: 1 })
+  await forgetHostKey(parent, store, ADDRESS)
+  expect(saved.size).toBe(0)
+  expect(await check(newKey())).toBe(true)
 })

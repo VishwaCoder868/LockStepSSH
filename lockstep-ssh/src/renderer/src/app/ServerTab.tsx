@@ -2,9 +2,9 @@ import { useCallback, useEffect, useImperativeHandle, useState, type Ref } from 
 import type { SavedServer } from '@contracts/servers'
 import type { Status } from '@/components/gnome/StatusDot'
 import { cn } from '@/lib/utils'
-import { ConnectingPage, useConnection } from './modules/connection'
-import { useOpenFile } from './modules/files'
-import { addressOf } from './modules/servers'
+import { ConnectingPage, useConnection } from '../modules/connection'
+import { useOpenFile } from '../modules/files'
+import { addressOf } from '../modules/servers'
 import { Workspace } from './Workspace'
 
 export interface TabState {

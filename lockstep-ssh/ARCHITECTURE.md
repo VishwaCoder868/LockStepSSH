@@ -21,7 +21,6 @@ src/
       sessions.ts         all open tabs. One session = connection + terminal + files + user tracking
       fileAccess.ts       lets the files follow the terminal's user (su, sudo, exit)
       security.ts         safety rules for all windows
-      windowControls.ts   minimize, maximize and close
     core/               small tools for every module (IPC checks, validation, window, errors)
     modules/
       servers/          saved servers, folders and trusted host keys (SQLite)
@@ -31,10 +30,12 @@ src/
       files/            browse, read, save, delete
       userTracking/     which user is the terminal running as?
       privilege/        a hidden shell on the server as another user (su, sudo)
+      window/           minimize, maximize and close
   renderer/src/
-    App.tsx, useTabs.ts      the window: sidebar, dashboard and tabs
-    ServerTab.tsx            one tab: connecting page or Workspace
-    Workspace.tsx            one connected server: files, editor and terminal
+    app/                     puts the modules together
+      App.tsx, useTabs.ts      the window: sidebar, dashboard and tabs
+      ServerTab.tsx            one tab: connecting page or Workspace
+      Workspace.tsx            one connected server: files, editor and terminal
     modules/                 the same module names as the backend, but the UI part
     components/gnome/        title bar, lists, icons, messages in the GNOME style
     components/ui/           shadcn/ui components with GNOME sizes and colours
@@ -49,9 +50,13 @@ src/
    `connection` and `privilege` use `secrets`.
 3. Modules never use `app/`. The app layer uses the modules, not the other way round.
 4. `core/` never uses a module.
-5. UI modules never use each other. `App.tsx`, `ServerTab.tsx` and `Workspace.tsx` connect them.
+5. UI modules never use each other. The files in the UI's `app/` connect them.
 6. UI, preload and backend share only `contracts/`.
-7. `components/` and `lib/` never use a UI module.
+7. `components/` and `lib/` never use a UI module, and never talk to the backend.
+8. A module has the same name everywhere: contract, backend, UI and `window.lockstep.<name>`.
+   It uses only its own contract. The exceptions are on a list in the test.
+9. Only the UI part of a module calls `window.lockstep.<name>`, and only its `ipc.ts` answers.
+10. No circles: a file never uses itself through other files.
 
 `src/architecture.test.ts` checks these rules. `npm test` fails if one is broken.
 

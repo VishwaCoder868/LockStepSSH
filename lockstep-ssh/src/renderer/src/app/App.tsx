@@ -4,10 +4,10 @@ import { ConfirmDialog } from '@/components/gnome/ConfirmDialog'
 import { HeaderBar } from '@/components/gnome/HeaderBar'
 import type { Status } from '@/components/gnome/StatusDot'
 import { TabBar, type TabInfo } from '@/components/gnome/TabBar'
-import { WindowControls } from '@/components/gnome/WindowControls'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { confirm } from '@/lib/confirm'
 import { SessionContext } from '@/lib/session'
+import { forgetIdentity } from '../modules/connection'
 import {
   addressOf,
   Dashboard,
@@ -15,7 +15,8 @@ import {
   ServerDialog,
   ServerSidebar,
   useLibrary
-} from './modules/servers'
+} from '../modules/servers'
+import { WindowControls } from '../modules/window'
 import { ServerTab } from './ServerTab'
 import { DASHBOARD, useTabs } from './useTabs'
 
@@ -40,8 +41,7 @@ function App(): React.JSX.Element {
     onOpen: open,
     onOpenNewTab: openNew,
     onEdit: (server: SavedServer) => setDialog({ kind: 'server', server, folderId: null }),
-    onForgetIdentity: (server: SavedServer) =>
-      void window.lockstep.connection.forgetIdentity(server.id),
+    onForgetIdentity: (server: SavedServer) => forgetIdentity(server.id),
     onRemove: async (server: SavedServer) => {
       const yes = await confirm({
         title: `Remove ${server.name}?`,

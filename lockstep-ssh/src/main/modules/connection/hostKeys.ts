@@ -9,6 +9,7 @@ export interface HostKeyStore {
   /** The trusted fingerprint of this address, or null. */
   get(address: string): string | null
   set(address: string, fingerprint: string): void
+  remove(address: string): void
 }
 
 /** For example "10.0.4.21:22" or "[::1]:22". */
@@ -63,4 +64,25 @@ export async function checkHostKey(
 
   store.set(address, fingerprint)
   return true
+}
+
+/** Asks the user, then forgets the trusted key. The next login shows the new fingerprint. */
+export async function forgetHostKey(
+  parent: BrowserWindow,
+  store: HostKeyStore,
+  address: string
+): Promise<void> {
+  const { response } = await dialog.showMessageBox(parent, {
+    type: 'warning',
+    title: 'Forget identity',
+    message: `Forget the identity of ${address}?`,
+    detail:
+      'Do this only if you know why it changed, for example after a reinstall. ' +
+      'You will see the new fingerprint and can check it when you connect again.',
+    buttons: ['Cancel', 'Forget'],
+    defaultId: 0,
+    cancelId: 0,
+    noLink: true
+  })
+  if (response === 1) store.remove(address)
 }

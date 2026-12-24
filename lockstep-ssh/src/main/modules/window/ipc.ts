@@ -1,7 +1,7 @@
 import type { BrowserWindow } from 'electron'
 import { WINDOW } from '@contracts/window'
-import { handle, sendTo } from '../core/ipc'
-import { noArguments } from '../core/validation'
+import { handle, sendTo } from '../../core/ipc'
+import { noArguments } from '../../core/validation'
 
 export function registerWindowIpc(): void {
   handle(WINDOW.minimize, noArguments, (_input, window) => window.minimize())
